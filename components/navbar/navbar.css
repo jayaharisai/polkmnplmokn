@@ -1,0 +1,220 @@
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.75rem var(--gutter);
+  opacity: 0;
+  transform: translateY(-0.875rem);
+  color: #fff;
+  transition: opacity 0.9s ease 0.1s, transform 0.9s var(--ease-soft) 0.1s, color 0.35s ease;
+}
+
+html.is-ready .nav {
+  opacity: 1;
+  transform: none;
+}
+
+/* light text over the dark sections, dark text over the paper-coloured ones (switched in Navbar.tsx) */
+.nav[data-theme="light"] {
+  color: var(--ink);
+}
+
+.nav-name {
+  color: inherit;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: clamp(1.125rem, 3vw, 2.625rem);
+}
+
+.nav-links a {
+  position: relative;
+  color: inherit;
+  padding: 0.25rem 0;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+/* a thin line draws in under the link on hover */
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.45s var(--ease-soft);
+}
+
+.nav-links a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* the phone menu button and sheet are hidden on wide screens */
+.nav-toggle,
+.nav-menu {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .nav-links {
+    display: none;
+  }
+
+  .nav-toggle {
+    position: relative;
+    display: block;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-right: -0.625rem; /* the bars line up with the page gutter */
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .nav-toggle span {
+    position: absolute;
+    left: 0.6875rem;
+    right: 0.6875rem;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform 0.45s var(--ease-soft), top 0.45s var(--ease-soft);
+  }
+  .nav-toggle span:nth-child(1) {
+    top: 1.0625rem;
+  }
+  .nav-toggle span:nth-child(2) {
+    top: 1.6875rem;
+  }
+  .nav.is-open .nav-toggle span:nth-child(1) {
+    top: 1.375rem;
+    transform: rotate(45deg);
+  }
+  .nav.is-open .nav-toggle span:nth-child(2) {
+    top: 1.375rem;
+    transform: rotate(-45deg);
+  }
+
+  /* open: the bar turns light and loses its veil, the sheet fills the screen behind it */
+  .nav.is-open {
+    color: #fff;
+    background: none;
+  }
+
+  .nav-menu {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 6.5rem var(--gutter) 2.25rem;
+    overflow-y: auto;
+    background: radial-gradient(120% 80% at 85% 0%, rgba(109, 31, 214, 0.35), transparent 60%), rgba(9, 7, 14, 0.97);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0s linear 0.4s;
+  }
+  .nav.is-open .nav-menu {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.4s ease;
+  }
+
+  .nav-menu ul {
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+  }
+
+  .nav-menu li {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    opacity: 0;
+    transform: translateY(1.25rem);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+  .nav.is-open .nav-menu li {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.6s ease calc(0.08s * var(--i) + 0.12s), transform 0.7s var(--ease-soft) calc(0.08s * var(--i) + 0.12s);
+  }
+
+  .nav-menu a {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.875rem 0;
+    color: #fff;
+    font-size: clamp(2rem, 9.5vw, 3.25rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .nav-menu a:active {
+    color: #c18bff;
+  }
+
+  .nav-menu-n {
+    min-width: 1.75rem;
+    color: #a35cff;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+  }
+
+  .nav-menu-foot {
+    margin-top: 2rem;
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 0.8125rem;
+    letter-spacing: 0.04em;
+  }
+
+  html.menu-open {
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 760px) {
+  .nav {
+    padding-top: 1.25rem;
+    padding-bottom: 0.875rem;
+    /* page content slides under the bar on a phone: a soft veil keeps the text readable */
+    background: linear-gradient(to bottom, rgba(15, 15, 15, 0.92) 78%, rgba(15, 15, 15, 0));
+    transition: opacity 0.9s ease 0.1s, transform 0.9s var(--ease-soft) 0.1s, color 0.35s ease, background 0.35s ease;
+  }
+  .nav[data-theme="light"] {
+    background: linear-gradient(to bottom, rgba(246, 244, 239, 0.96) 78%, rgba(246, 244, 239, 0));
+  }
+  .nav-name {
+    font-size: 0.9375rem;
+  }
+}
+
+/* open menu wins over the light/dark veil whatever section is under the bar */
+@media (max-width: 760px) {
+  .nav.is-open,
+  .nav.is-open[data-theme="light"] {
+    color: #fff;
+    background: none;
+  }
+}

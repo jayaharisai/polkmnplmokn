@@ -1,0 +1,43 @@
+/* custom cursor: static old-Mac pixel arrow with a solid hard shadow */
+html.custom-cursor,
+html.custom-cursor * {
+  cursor: none !important;
+}
+
+.cursor-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2147483647;
+  pointer-events: none;
+  will-change: transform;
+  opacity: 0;
+}
+
+html.cursor-visible .cursor-layer {
+  opacity: 1;
+}
+
+.cursor-hand {
+  position: absolute;
+  top: 0;
+  display: none;
+}
+
+.cursor-layer.is-hand .cursor-arrow {
+  visibility: hidden;
+}
+
+.cursor-layer.is-hand .cursor-hand {
+  display: block;
+}
+
+.cursor-layer svg {
+  display: block;
+}
+
+@media (pointer: coarse) {
+  .cursor-layer {
+    display: none;
+  }
+}

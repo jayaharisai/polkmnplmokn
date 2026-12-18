@@ -1,0 +1,16 @@
+.paper {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: radial-gradient(120% 90% at 50% 40%, #121213 0%, #0a0a0b 60%, #060607 100%);
+}
+
+/* phones: the shaded facets stretch into tall dark slabs on a narrow screen, so only the fine creases stay */
+@media (max-width: 760px) {
+  .paper g:first-of-type polygon {
+    display: none;
+  }
+}

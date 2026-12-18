@@ -1,0 +1,192 @@
+.process {
+  position: relative;
+  z-index: 2; /* above the dark paper, below the flying grains */
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.process-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* the hairline down the middle, and the star that stays in the centre of the screen while the steps pass by */
+.process-rail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: rgba(20, 20, 20, 0.14);
+}
+
+.process-star {
+  position: sticky;
+  top: calc(calc(var(--vh) * 0.5) - 2.25rem);
+  width: 4.5rem;
+  height: 4.5rem;
+  margin: calc(calc(var(--vh) * 0.5) - 2.25rem) 0 0 -2.25rem;
+  opacity: 0; /* the grains bring it in */
+  filter: drop-shadow(0 0 0.875rem rgba(157,77,255, 0.45));
+}
+
+.process-star svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.process-left {
+  position: sticky;
+  top: 0;
+  height: var(--vh);
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  text-align: right;
+  padding: 0 clamp(3.5rem, 7vw, 6.875rem) 0 var(--gutter);
+}
+
+.process-left h2 {
+  max-width: 14ch;
+  font-size: clamp(1.875rem, 3.6vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+
+.process-left p {
+  max-width: 34ch;
+  margin-top: 1.375rem;
+  color: #5d5a55;
+  font-size: clamp(0.9375rem, 1.2vw, 1.125rem);
+  line-height: 1.5;
+}
+
+.process-btn {
+  margin-top: 1.875rem;
+  padding: 0.875rem 1.625rem;
+  border: 1px solid var(--ink);
+  border-radius: 62.4375rem;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.35s ease, color 0.35s ease;
+}
+
+.process-btn:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.process-right {
+  list-style: none;
+  padding: calc(var(--vh) * 0.38) var(--gutter) calc(var(--vh) * 0.38) clamp(3.5rem, 7vw, 6.875rem);
+}
+
+.step {
+  --p: 0; /* reading progress 0..1, set from the scroll */
+  --n: 1; /* letters in this step */
+  padding: calc(var(--vh) * 0.07) 0;
+}
+
+/* each letter goes from faint to full black as the reading line reaches it, softly over a few letters */
+.ch {
+  opacity: clamp(0.14, calc(0.14 + 0.86 * (var(--p) * (var(--n) + 10) - var(--i)) / 10), 1);
+}
+
+.word {
+  display: inline-block;
+}
+
+.step-n {
+  color: #6b6862; /* 5:1 on cream */
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+}
+
+.step h3 {
+  margin-top: 0.625rem;
+  font-size: clamp(2rem, 4vw, 4rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.step p {
+  max-width: 32ch;
+  margin-top: 1rem;
+  color: var(--ink);
+  font-size: clamp(0.9375rem, 1.2vw, 1.125rem);
+  line-height: 1.5;
+}
+
+@media (max-width: 760px) {
+  .process-specks {
+    display: none;
+  }
+
+  /* the star stays: pinned to the middle of the screen behind the steps, so the grains from section 1 have somewhere to land */
+  .process-rail {
+    left: calc(100% - var(--gutter) - 1.5rem);
+    background: none;
+  }
+  .process-star {
+    width: 3rem;
+    height: 3rem;
+    margin-left: -1.5rem;
+  }
+  .process-star svg {
+    opacity: 0.8;
+  }
+  .process-inner {
+    grid-template-columns: 1fr;
+  }
+  .process-left {
+    position: static;
+    height: auto;
+    align-items: flex-start;
+    text-align: left;
+    padding: 6rem 1.25rem 1.5rem;
+  }
+  .process-right {
+    padding: 0 1.25rem 5rem;
+  }
+  .step {
+    padding: 1.75rem 0;
+  }
+  /* per-letter fading restyles hundreds of spans on every scroll frame: on a phone the whole step fades in as one block instead */
+  .ch {
+    opacity: 1;
+  }
+  .step p {
+    opacity: 0.18; /* Process.tsx fades it in as the step is read */
+  }
+}
+
+/* the specks sit behind everything, pinned to the screen while the section scrolls */
+.process-specks {
+  position: sticky;
+  top: 0;
+  height: var(--lvh);
+  margin-bottom: calc(var(--lvh) * -1);
+  pointer-events: none;
+}
+
+.process-specks canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.process-rail,
+.process-inner {
+  z-index: 1;
+}
+
+.process-inner {
+  position: relative;
+}

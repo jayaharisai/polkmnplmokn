@@ -1,0 +1,73 @@
+.posts { position: relative; z-index: 2; min-height: var(--vh); padding: 6.5rem var(--gutter) 6rem; background: radial-gradient(60rem 30rem at 85% -5%, rgba(157, 77, 255, 0.22), transparent 70%), #0e0c16; color: var(--cream); }
+.posts-head { max-width: 70rem; margin-bottom: 2.5rem; }
+.posts-eyebrow { margin-bottom: 1rem; color: #b377ff; font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
+.posts h1 { font-size: clamp(3.2rem, 11vw, 8rem); font-weight: 600; line-height: 0.96; letter-spacing: -0.035em; }
+.posts-sub { max-width: 38ch; margin-top: 1.25rem; color: #b9b3c8; font-size: clamp(1rem, 1.4vw, 1.2rem); line-height: 1.45; }
+
+.pfilters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
+html.modal-open .nav { opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+.pfilters button { background: transparent; padding: 0.5rem 1rem; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 99px; color: #cfc9dc; font-size: 0.875rem; transition: background 0.25s, color 0.25s, border-color 0.25s; }
+.pfilters button sup { margin-left: 0.35em; font-size: 0.65em; opacity: 0.6; }
+.pfilters button:hover { border-color: #a35cff; }
+.pfilters button.on { background: #9d4dff; border-color: #9d4dff; color: #fff; }
+
+/* the wall: fixed columns (see PostsBoard), no animation while scrolling or hovering */
+.pwall { display: flex; gap: 1rem; align-items: flex-start; }
+.pcol { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 1rem; }
+.pend { height: 1px; }
+@media (max-width: 760px) { .pwall, .pcol { gap: 0.625rem; } }
+
+.pcard {
+  position: relative; display: block; width: 100%; padding: 0; border: 0; overflow: hidden; border-radius: 1.1rem; text-align: left; color: #fff;
+  aspect-ratio: 1 / var(--h); background: linear-gradient(160deg, #26204a, #14111f); cursor: pointer; contain: layout paint style;
+  opacity: 0; transform: translateY(var(--dy, 22px)); transition: opacity 0.55s ease-out, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pcard.seen { opacity: 1; transform: none; }
+@media (max-width: 760px) { .pcard { border-radius: 0.8rem; } }
+.pcard:focus-visible { outline: 2px solid #c49bff; outline-offset: 3px; }
+.art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; opacity: 0; transition: opacity 0.5s ease-out; }
+.art.in { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .pcard { opacity: 1; transform: none; transition: none; } .art { opacity: 1; transition: none; } }
+.pcard::after, .pm-front::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(8, 6, 14, 0.82)); pointer-events: none; }
+.pcard-chip { position: absolute; z-index: 1; top: 0.75rem; left: 0.75rem; padding: 0.25rem 0.65rem; border-radius: 99px; background: rgba(14, 12, 22, 0.7); font-size: 0.7rem; letter-spacing: 0.04em; }
+.pcard-info { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: 1rem; display: grid; gap: 0.3rem; }
+.pcard-info b { font-size: clamp(0.95rem, 1.2vw, 1.15rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; text-wrap: balance; }
+.pcard-info i { font-style: normal; font-size: 0.72rem; opacity: 0.7; }
+
+/* the posts page scrolls natively and drops the page-wide layers */
+html.plain .grain, html.plain .paper, html.plain .flight { display: none; }
+
+/* the open post: the card flips over and grows into image + text */
+html.modal-open { overflow: hidden; }
+.pm { position: fixed; inset: 0; z-index: 100; perspective: 2200px; }
+.pm-bg { position: absolute; inset: 0; background: rgba(8, 6, 14, 0.6); backdrop-filter: blur(16px) saturate(1.2); -webkit-backdrop-filter: blur(16px) saturate(1.2); }
+.pm-card { position: absolute; transform-style: preserve-3d; will-change: transform, left, top, width, height; }
+.pm-face { position: absolute; inset: 0; overflow: hidden; border-radius: 1.25rem; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 40px 90px -20px rgba(0, 0, 0, 0.7); }
+.pm-front { background: #1b1830; }
+.pm-back { transform: rotateY(180deg); display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); background: #0e0c16; }
+.pm-img { position: relative; }
+.pm-text {
+  position: relative; margin-left: -18%; padding: 3rem 2.5rem 2.5rem calc(18% + 2.5rem); overflow-y: auto; overscroll-behavior: contain;
+  background: linear-gradient(90deg, rgba(14, 12, 22, 0), #0e0c16 24%);
+}
+.pm-close { position: sticky; top: 0; float: right; z-index: 2; width: 2.5rem; height: 2.5rem; margin: -1.5rem -1rem 0 0; border-radius: 50%; background: rgba(255, 255, 255, 0.1); }
+.pm-close span { position: absolute; left: 50%; top: 50%; width: 1.1rem; height: 2px; background: #fff; transform: translate(-50%, -50%) rotate(45deg); }
+.pm-close span + span { transform: translate(-50%, -50%) rotate(-45deg); }
+.pm-close:hover { background: #9d4dff; }
+.pm-meta { color: #9a93ad; font-size: 0.8rem; }
+.pm-meta em { margin-right: 0.6rem; padding: 0.2rem 0.6rem; border-radius: 99px; background: rgba(157, 77, 255, 0.25); color: #d8c2ff; font-style: normal; }
+.pm-text h2 { margin: 1rem 0; font-size: clamp(1.8rem, 3.2vw, 2.8rem); font-weight: 600; line-height: 1.05; letter-spacing: -0.025em; text-wrap: balance; }
+.pm-lead { color: #e7e1f3; font-size: 1.15rem; line-height: 1.45; }
+.pm-text p:not(.pm-meta):not(.pm-lead) { margin-top: 1.1rem; color: #b9b3c8; line-height: 1.65; }
+.pm-text blockquote { margin: 1.75rem 0; padding-left: 1.1rem; border-left: 3px solid #9d4dff; color: #fff; font-size: 1.25rem; line-height: 1.35; }
+.pm-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; }
+.pm-tags li { padding: 0.3rem 0.7rem; border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 99px; color: #c49bff; font-size: 0.8rem; }
+
+@media (max-width: 760px) {
+  .pm-back { grid-template-columns: 1fr; grid-template-rows: 34% 1fr; }
+  .pm-text { margin: -3rem 0 0; padding: 3.5rem 1.4rem 2rem; background: linear-gradient(180deg, rgba(14, 12, 22, 0), #0e0c16 3rem); }
+  .pm-close { margin: -2.5rem -0.25rem 0 0; background: rgba(14, 12, 22, 0.6); }
+}
+
+/* keeps the menu readable over bright photos while the wall scrolls under it */
+html.plain::before { content: ""; position: fixed; z-index: 19; top: 0; left: 0; right: 0; height: 5.5rem; pointer-events: none; background: linear-gradient(#0e0c16 25%, rgba(14, 12, 22, 0)); }
