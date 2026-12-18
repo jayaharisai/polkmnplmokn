@@ -40,7 +40,7 @@ jobs:
         run: pnpm lint
 
       - name: Type check
-        run: pnpm exec tsc --noEmit
+        run: pnpm exec next typegen && pnpm exec tsc --noEmit
 
       - name: Build
         run: pnpm build
