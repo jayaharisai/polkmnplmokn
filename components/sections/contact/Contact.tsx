@@ -2,14 +2,18 @@
 
 import { useState, type FormEvent } from "react";
 import { SITE } from "@/content/site";
+import { withBase } from "@/lib/base";
 import "./contact.css";
 
 type State = { status: "idle" | "sending" | "done" | "error"; text: string };
 const IDLE: State = { status: "idle", text: "" };
 
+/** the form posts to this site's own API, or to a form service when NEXT_PUBLIC_CONTACT_ENDPOINT is set (needed on static hosting such as GitHub Pages) */
+const ENDPOINT = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT || withBase("/api/contact");
+
 async function send(body: Record<string, string>): Promise<State> {
   try {
-    const res = await fetch("/api/contact", {
+    const res = await fetch(ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),

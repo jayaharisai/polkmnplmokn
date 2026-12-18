@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { NAV_LINKS, SITE } from "@/content/site";
+import { withBase } from "@/lib/base";
 import { onResize, onScroll, pageTop } from "@/lib/scroll";
 import "./navbar.css";
 
@@ -12,7 +13,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const home = usePathname() === "/";
   // section links ("#contact") work from every page: off the home page they go via "/"
-  const href = (h: string) => (h.startsWith("#") && !home ? `/${h}` : h);
+  const href = (h: string) => (h.startsWith("#") ? (home ? h : withBase(`/${h}`)) : withBase(h));
 
   useEffect(() => {
     const el = bar.current;
